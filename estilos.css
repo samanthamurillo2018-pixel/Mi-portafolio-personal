@@ -1,0 +1,166 @@
+* /* Reinicio de estilos básicos */
+* {
+  margin: 0; /* Elimina márgenes predeterminados */
+  padding: 0; /* Elimina relleno predeterminado */
+  box-sizing: border-box; /* Hace que el padding y border no aumenten el tamaño total de los elementos */
+}
+
+/* Estilos generales del cuerpo */
+body {
+  background-color: white; /* Fondo blanco */
+  font-family: 'Raleway', sans-serif; /* Tipografía base */
+}
+
+/* Contenedor principal */
+.container {
+  display: flex; /* Usa Flexbox para organizar los elementos */
+  align-items: center; /* Centra verticalmente el contenido */
+  justify-content: center; /* Centra horizontalmente */
+  height: 100vh; /* Ocupa el alto completo de la ventana */
+  padding: 40px; /* Espacio interno */
+  position: relative; /* Para poder usar elementos con position absoluta dentro */
+}
+
+/* Contenedor de foto y texto */
+.foto-y-texto {
+  display: flex; /* Alinea foto y texto en fila */
+  align-items: flex-end; /* Alinea al fondo inferior */
+  gap: 40px; /* Espacio entre la foto y el texto */
+}
+
+/* Contenedor de la imagen */
+.imagen-con-portafolio {
+  position: relative; /* Permite colocar el botón encima con posición absoluta */
+}
+
+/* Imagen con tamaño fijo y bordes redondeados */
+.imagen-con-portafolio img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover; /* Ajusta la imagen sin deformarla */
+  border-radius: 10px; /* Bordes redondeados */
+}
+
+/* Botón colocado de forma vertical a la derecha de la imagen */
+.boton-vertical {
+  position: absolute; /* Posición encima de la imagen */
+  top: 0;
+  right: -80px; /* Desplazado hacia la derecha */
+  writing-mode: vertical-rl; /* Texto en orientación vertical */
+  transform: rotate(180deg); /* Gira el texto para que se lea de abajo hacia arriba */
+  background-color: black;
+  color: white;
+  text-decoration: none; /* Elimina subrayado */
+  padding: 10px 5px;
+  border-radius: 8px; /* Bordes redondeados */
+  letter-spacing: 5px; /* Espaciado entre letras */
+  font-size: 16px;
+  transition: background-color 0.3s ease; /* Animación al pasar el mouse */
+}
+
+/* Cambio de color al pasar el cursor */
+.boton-vertical:hover {
+  background-color: #444;
+}
+
+/* Contenedor de los textos */
+.textos {
+  display: flex;
+  flex-direction: column; /* Alinea los textos uno debajo del otro */
+  justify-content: flex-end; /* Los alinea hacia abajo */
+  gap: 10px; /* Espacio entre los textos */
+  margin-bottom: 10px;
+}
+
+/* Botón para el nombre */
+.boton-nombre {
+  font-size: 20px;
+  font-family: 'Raleway', sans-serif;
+  background-color: black;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Efecto hover del botón nombre */
+.boton-nombre:hover {
+  background-color: #444;
+}
+
+/* Estilo para el nombre principal */
+.nombre {
+  font-size: 40px;
+  font-family: 'Atteron', serif; /* Fuente distinta para resaltar */
+  color: black;
+  margin: 0;
+}
+
+/* Subtítulo debajo del nombre */
+.subtitulo {
+  font-size: 20px;
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 2px; /* Espaciado entre letras */
+  color: black;
+}
+
+/* Línea vertical decorativa */
+.linea-vertical {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%); /* Centrada verticalmente */
+  width: 30px;
+  height: 500px;
+  background-color: black;
+}
+
+/* -------------------------------
+   RESPONSIVE: cuando la pantalla 
+   tiene menos de 767px de ancho
+-------------------------------- */
+@media screen and (max-width: 767px) {
+  .container {
+    flex-direction: column; /* Coloca todo en columna */
+    height: auto; /* Altura automática */
+    padding: 20px;
+  }
+
+  .foto-y-texto {
+    flex-direction: column; /* Imagen y texto uno debajo del otro */
+    align-items: center; /* Centra al medio */
+    gap: 20px;
+  }
+
+  .imagen-con-portafolio img {
+    width: 220px;
+    height: 300px;
+  }
+
+  .boton-vertical {
+    position: absolute;
+    right: -50px; /* Ajusta la posición en pantallas pequeñas */
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+
+  .boton-nombre {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+
+  .nombre {
+    font-size: 28px;
+    text-align: center; /* Centra el texto */
+  }
+
+  .subtitulo {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .linea-vertical {
+    display: none; /* Se oculta la línea en móvil */
+  }
+}
